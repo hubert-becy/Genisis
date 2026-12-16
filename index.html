@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="NEXORA, votre espace simple pour organiser les tâches du jour.">
+    <title>NEXORA — Organisez vos idées</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="NEXORA, accueil">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NEXORA</span>
+        </a>
+        <span class="local-badge"><span aria-hidden="true"></span> Votre espace personnel</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">FAITES DE LA PLACE À L'ESSENTIEL</p>
+          <h1 id="page-title">Une chose à la fois<span>.</span></h1>
+          <p class="intro">Capturez vos idées, avancez à votre rythme et voyez le chemin parcouru.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+          <span class="spark spark-one">✳</span>
+          <span class="spark spark-two">✦</span>
+          <span class="art-card"><span class="art-check">✓</span><span class="art-line"></span><span class="art-line short"></span></span>
+        </div>
+      </section>
+
+      <section class="task-panel" aria-labelledby="tasks-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">VOTRE ESPACE DE TRAVAIL</p>
+            <h2 id="tasks-heading">Mes tâches</h2>
+          </div>
+          <p class="task-count"><strong id="remaining-count">0</strong> <span id="remaining-label">à faire</span></p>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <label class="sr-only" for="task-input">Ajouter une tâche</label>
+          <span class="input-plus" aria-hidden="true">+</span>
+          <input id="task-input" name="task" type="text" maxlength="120" placeholder="Ex. Préparer les idées pour le projet…" autocomplete="off" required>
+          <button type="submit">Ajouter <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="filters" role="group" aria-label="Filtrer les tâches">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Toutes</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">À faire</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Terminées</button>
+          </div>
+          <button id="clear-completed" class="clear-button" type="button" hidden>Effacer les terminées</button>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-label="Liste des tâches"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <p class="empty-title">Tout commence par une petite étape.</p>
+          <p class="empty-copy">Ajoutez une tâche ci-dessus pour vous lancer.</p>
+        </div>
+        <p id="status-message" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer-note">
+        <span class="footer-star" aria-hidden="true">✦</span>
+        <p>Vos tâches restent enregistrées sur cet appareil.</p>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <p>Un petit pas, c'est déjà avancer.</p>
+      </footer>
+    </main>
+  </body>
+</html>
