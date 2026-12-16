@@ -29,10 +29,11 @@ function loadTasks() {
 function saveTasks() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-    statusMessage.textContent = "Modifications enregistrées sur cet appareil.";
+    return true;
   } catch (error) {
     console.error("Impossible d'enregistrer les tâches.", error);
     statusMessage.textContent = "Enregistrement impossible. Vérifiez l'espace disponible dans votre navigateur.";
+    return false;
   }
 }
 
@@ -54,7 +55,7 @@ function createTaskElement(task) {
   toggleButton.textContent = task.completed ? "✓" : "";
   toggleButton.addEventListener("click", () => {
     tasks = tasks.map((itemTask) => itemTask.id === task.id ? { ...itemTask, completed: !itemTask.completed } : itemTask);
-    saveTasks();
+    if (saveTasks()) statusMessage.textContent = "Tâche mise à jour.";
     render();
   });
 
@@ -69,9 +70,8 @@ function createTaskElement(task) {
   deleteButton.textContent = "×";
   deleteButton.addEventListener("click", () => {
     tasks = tasks.filter((itemTask) => itemTask.id !== task.id);
-    saveTasks();
+    if (saveTasks()) statusMessage.textContent = "Tâche supprimée.";
     render();
-    statusMessage.textContent = "Tâche supprimée.";
   });
 
   item.append(toggleButton, text, deleteButton);
@@ -85,7 +85,7 @@ function render() {
 
   const remaining = tasks.filter((task) => !task.completed).length;
   remainingCount.textContent = String(remaining);
-  remainingLabel.textContent = remaining === 1 ? "à faire" : "à faire";
+  remainingLabel.textContent = remaining === 1 ? "tâche à faire" : "tâches à faire";
   clearCompletedButton.hidden = !tasks.some((task) => task.completed);
 
   filterButtons.forEach((button) => {
@@ -109,10 +109,9 @@ taskForm.addEventListener("submit", (event) => {
     completed: false,
   });
   taskInput.value = "";
-  saveTasks();
+  if (saveTasks()) statusMessage.textContent = "Tâche ajoutée.";
   render();
   taskInput.focus();
-  statusMessage.textContent = "Tâche ajoutée.";
 });
 
 filterButtons.forEach((button) => {
@@ -124,9 +123,8 @@ filterButtons.forEach((button) => {
 
 clearCompletedButton.addEventListener("click", () => {
   tasks = tasks.filter((task) => !task.completed);
-  saveTasks();
+  if (saveTasks()) statusMessage.textContent = "Les tâches terminées ont été effacées.";
   render();
-  statusMessage.textContent = "Les tâches terminées ont été effacées.";
 });
 
 render();
